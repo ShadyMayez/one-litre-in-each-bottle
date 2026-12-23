@@ -1,0 +1,11 @@
+# Drafts, kept on the author's computer only
+working-notes.md
+proof.md
+# LaTeX and Python by-products
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+__pycache__/

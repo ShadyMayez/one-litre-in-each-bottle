@@ -1,0 +1,247 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2.8cm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+
+\title{One litre in each bottle: the worst case of a pouring puzzle}
+\author{Shady Mayez}
+\email{shadymayezs@gmail.com}
+\date{23 December 2026}
+\subjclass[2020]{00A08, 05C12, 05A15}
+\keywords{water pouring, decanting puzzle, shortest path, integer sequence}
+
+\begin{document}
+
+\begin{abstract}
+Bottles with capacities $1,2,\dots,n$ hold $n$ litres together. A move pours one bottle into another until the first is empty or the second is full. The goal is one litre in each bottle. Let $a(n)$ be the largest number of moves that is necessary if the start is a distribution into whole litres. This is sequence A387318 of the OEIS, where Yifan Xie gave the bound $a(n)\le(4n-2)/3$. We show that $a(n)=n+\fl{n/3}-1$, except that $a(n)$ is one less for $n=3,4,6$, and we find the exact maximum for each number of empty bottles. The capacities $1,\dots,n$ are best possible: for all integer capacities $c_1\le\dots\le c_n$ with $c_1=1$ and $c_i\ge i$ the worst case needs at least $a(n)$ moves. For the capacities $1,\dots,n$ and an arbitrary distribution into real amounts, the worst case needs exactly $2n-3$ moves for $n\ge2$, and almost every start without empty bottles is a worst case.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+There are $n$ bottles with integer capacities $1=c_1\le c_2\le\dots\le c_n$. Together they contain $n$ litres. A \emph{pour} from a bottle $x$ into a bottle $y$ moves water until $x$ is empty or $y$ is full; we do not count pours that move nothing. There is no tap and no drain. The goal is the state $(1,1,\dots,1)$ with one litre in each bottle. A state is written $b=(b_1,\dots,b_n)$, where $b_i$ is the content of the bottle with capacity $c_i$. Let $\dist(b)$ be the least number of pours that lead from $b$ to the goal. We call a state \emph{integral} if all $b_i$ are integers.
+
+The \emph{standard} capacities are $c_i=i$. For them let $a(n)$ be the maximum of $\dist(b)$ over all integral states $b$. This is sequence A387318 of the OEIS \cite{OEIS}, submitted by Yifan Xie in 2025. The entry lists the terms up to $n=15$, the last one computed by Sean A.~Irvine, and contains the bound $a(n)\le(4n-2)/3$ with a proof by Xie, which shows that a state with $k$ empty bottles needs at most $\min(2k,2n-k-1)$ pours.
+
+\begin{theorem}\label{thm:k}
+Let the capacities be standard, and let $M(n,k)$ be the maximum of $\dist(b)$ over all integral states with exactly $k$ empty bottles, $0\le k\le n-1$. Then
+\[M(n,k)=\begin{cases}2k&\text{if }3k\le2n-2,\\2k-1&\text{if }3k=2n-1,\\2n-k-1&\text{if }3k\ge2n,\end{cases}\]
+except that $M(n,k)$ is one less than this if $k=n-1\ge2$ and if $(n,k)$ is $(4,2)$, $(6,4)$ or $(7,4)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:a}
+$a(n)=n+\fl{n/3}-1$ for $n=1,2,5$ and all $n\ge7$, and $a(3)=2$, $a(4)=3$, $a(6)=6$.
+\end{corollary}
+
+So Xie's bound $\fl{(4n-2)/3}$ is attained for $n\ge7$ if $n\not\equiv2\pmod3$, and it is too large by one if $n\equiv2\pmod3$.
+
+\begin{theorem}\label{thm:best}
+Let $1=c_1\le c_2\le\dots\le c_n$ be integers with $c_i\ge i$ for all $i$. Then there is an integral state $b$ with $\dist(b)\ge a(n)$.
+\end{theorem}
+
+The condition holds in particular if the capacities are different. The assumption $c_1=1$ is natural: after a pour some bottle is empty or full, so if $c_1\ge2$ no other state leads to the goal.
+
+If the other bottles are large, every integral state is easy to analyse.
+
+\begin{proposition}\label{prop:large}
+Let $c_1=1$ and let $c_2,\dots,c_n\ge2$ be integers. Let $b$ be an integral state with $k\ge1$ empty bottles, and let $e_1\le e_2\le\cdots$ be the capacities of the empty bottles other than bottle $1$. If $e_r\ge\min(n,k+r)$ for all $r$, then $\dist(b)=2k$ if $b_1=1$, and $\dist(b)=2k-1$ if $b_1=0$. In particular, if $c_i\ge n$ for all $i\ge2$, the largest distance of an integral state is $2n-3$ for $n\ge2$.
+\end{proposition}
+
+Now let the contents $b_i$ be arbitrary non-negative real numbers with $b_i\le c_i$ and sum $n$.
+
+\begin{theorem}\label{thm:real}
+Let $n\ge2$.
+\begin{itemize}
+\item[(a)] For the standard capacities, $\dist(b)\le2n-3$ for all real states $b$.
+\item[(b)] Let $c_1=1$ and let $c_2,\dots,c_n\ge2$ be integers. Let $b$ be a real state with $k\le n-2$ empty bottles such that no proper non-empty subset of the $n-k$ positive contents has an integer sum. Then every sequence of pours from $b$ to the goal has at least $2n-k-3$ pours.
+\end{itemize}
+So for the standard capacities the largest distance of a real state is $2n-3$, and $\dist(b)=2n-3$ for every state $b$ without empty bottles that satisfies the condition in (b).
+\end{theorem}
+
+The states without empty bottles that violate the condition in (b) lie on finitely many hyperplanes of the polytope of all states. An example that satisfies it is $b=(\varepsilon,\dots,\varepsilon,n-(n-1)\varepsilon)$ with an irrational number $\varepsilon$ between $0$ and $1$.
+
+\subsection*{Earlier work}
+Besides the OEIS entry we found no work on this puzzle in OpenAlex, arXiv, Stack Exchange and the web. The LODA project \cite{LODA} lists the formula $\fl{(n+4)/11}+\fl{(43n-49)/33}$ for $a(n)$, fitted by a program to the known terms. It agrees with them for $2\le n\le15$, but it is not correct in general: for $n=19$ it gives $25$, and Xie's bound is $24$. A second OEIS sequence, A387661, counts the integral states with distance $a(n)$. Pouring problems with a tap and a drain are treated in \cite{BSV,ST}, and a variant without capacities in \cite{FRW}.
+
+\section{Types of pours}\label{sec:types}
+
+Every pour belongs to exactly one of four types.
+\begin{itemize}
+\item[F] (fill) The target was empty and is full now; the source is not empty now.
+\item[M] (move) The target was empty; the source is empty now.
+\item[J] (join) The target was not empty; the source is empty now.
+\item[T] (top up) The target was not empty and is full now; the source is not empty now.
+\end{itemize}
+We fix a sequence of pours from a state $b$ with $k$ empty bottles to the goal, and denote by $f,m,j,t$ the numbers of pours of the four types and by $\ell$ the length of the sequence. The number of empty bottles decreases by one with each pour of type F, increases by one with each pour of type J and does not change otherwise. In the end it is $0$. So $f=k+j$, and
+\begin{equation}\label{eq:len}
+\ell=k+2j+m+t .
+\end{equation}
+
+\section{Upper bounds}
+
+\begin{lemma}\label{lem:upper}
+Let $b$ be a state with $k$ empty bottles.
+\begin{itemize}
+\item[(a)] Let $c_1=1$, let $b$ be integral and $k\ge1$. Then $\dist(b)\le2k$ if $b_1=1$, and $\dist(b)\le2k-1$ if $b_1=0$.
+\item[(b)] Let the capacities be standard, $n\ge2$, let $b$ be real, and let $e\in\{0,1,2\}$ be the number of bottles among $n-1$ and $n$ that are not empty. Then $\dist(b)\le2n-k-1-e$.
+\item[(c)] Let the capacities be standard, $n\ge3$, let $b$ be real and $b_1=1$. Then $\dist(b)\le2n-k-2$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $b_1=0$. If another bottle is empty too, then some bottle $i$ contains at least $2$ litres, because the mean content is $1$. Pour bottle $i$ into bottle $1$ and bottle $1$ into the other empty bottle. After these two pours bottle $1$ is empty again and there are $k-1$ empty bottles. If bottle $1$ is the only empty bottle, then one bottle contains $2$ litres and all others contain $1$, and one pour is enough. This gives $2(k-1)+1$ pours. If $b_1=1$, first pour bottle $1$ into an empty bottle; now bottle $1$ is empty, and there are still $k$ empty bottles.
+
+(b) Pour all bottles that are not empty, except the bottles $n-1$ and $n$, into bottle $n$. These are $n-k-e$ pours. Let $x$ be the content of bottle $n-1$. Now bottle $n$ contains $n-x$ litres and all other bottles are empty. If $x<n-1$, pour bottle $n$ into bottle $n-1$; this bottle becomes full and $1$ litre stays in bottle $n$. If $x=n-1$, this is already so. Then pour bottle $n-1$ into bottle $n-2$, this into bottle $n-3$ and so on until bottle $1$ is full. In each bottle $1$ litre stays. These are at most $n-1$ pours.
+
+(c) Pour all bottles that are not empty, except the bottles $1$ and $n$, into bottle $n$. These are at most $n-k-1$ pours, and bottle $n$ contains $n-1$ litres now. Pour bottle $n$ into bottle $n-2$, this into bottle $n-3$ and so on until bottle $2$ is full; these are $n-3$ pours. (For $n=3$ there is nothing to do.) Now one bottle contains $2$ litres, namely bottle $2$ if $n\ge4$ and bottle $3$ if $n=3$. Bottle $n-1$ is empty, and all other bottles contain $1$ litre. Pour bottle $1$ into bottle $n-1$, and then the bottle with $2$ litres into bottle $1$. Together these are at most $(n-k-1)+(n-3)+2$ pours.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:k}]
+If $k=0$, an integral state is the goal. Let $k\ge1$. The bounds $2k$ and $2n-k-1$ follow from Lemma~\ref{lem:upper}(a) and (b). Let $3k=2n-1$. If $b_1=0$, use $2k-1$. If $b_1=1$, then $n\ge3$, because for $n=2$ we have $k=1$ and $b=(0,2)$, and Lemma~\ref{lem:upper}(c) gives $2n-k-2=2k-1$. If $k=n-1\ge2$, then $b=(0,\dots,0,n)$, and Lemma~\ref{lem:upper}(b) with $e=1$ gives $n-1$, which is one less than $2n-k-1$. For the three remaining pairs $(n,k)$ there are only $9$, $28$ and $245$ states, and a computer search gives the maxima $3$, $6$ and $7$, see Section~\ref{sec:checks}.
+\end{proof}
+
+\section{Lower bounds for integral states}
+
+In this section $c_1=1$, the other capacities are integers $c_i\ge2$, and $b$ is integral. We consider a sequence of pours from $b$ to the goal as in Section~\ref{sec:types}. Let $\one=1$ if $b_1=0$ and $\one=0$ if $b_1=1$.
+
+\begin{lemma}\label{lem:Y}
+Let $Y$ be the set of all bottles $i\ge2$ that are empty in $b$ and for which the first pour into bottle $i$ is of type F. Then $\ell\ge2k-\one+(2j+t-|Y|)$.
+\end{lemma}
+\begin{proof}
+In the end no bottle is empty. So for each bottle that is empty in $b$ there is a first pour into it, and this pour is of type F or M. It follows that $k\le m+|Y|+\one$. Insert $m\ge k-\one-|Y|$ into \eqref{eq:len}.
+\end{proof}
+
+\begin{lemma}\label{lem:cluster}
+If a bottle contains $w\ge1$ litres at some time, then there is a non-empty set $Q$ of bottles that are not empty in $b$ such that
+\[w\le1+j+\sum_{i\in Q}(b_i-1)\qquad\text{and}\qquad|Q|\le1+j+t .\]
+\end{lemma}
+\begin{proof}
+We divide the bottles that are not empty into \emph{clusters}. In $b$ each of these bottles is a cluster of its own. If a bottle is poured into an empty bottle, the target joins the cluster of the source. If it is poured into a bottle that is not empty, the clusters of the two bottles are united. A bottle that becomes empty leaves its cluster. So the water never leaves a cluster. For a cluster let $Q$ be the set of the bottles of $b$ from which its water comes. The cluster contains $\sum_{i\in Q}b_i$ litres.
+
+Each time two clusters are united, the pour is of type J or T. So $|Q|-1\le j+t$. The number of bottles in the cluster is at least $|Q|-j$, because it decreases only with pours of type J, and then by one. Each of these bottles contains at least one litre. So a bottle of the cluster contains at most $\sum_{i\in Q}b_i-(|Q|-j-1)$ litres.
+\end{proof}
+
+If a bottle of capacity $c$ is filled by a pour of type F, then the source contains at least $c+1$ litres before the pour. We use this together with Lemma~\ref{lem:cluster}.
+
+\begin{proof}[Proof of Proposition~\ref{prop:large}]
+By Lemma~\ref{lem:upper}(a) and Lemma~\ref{lem:Y} it is enough to show $|Y|\le j$. Let $r=|Y|\ge1$. The largest capacity $c$ of a bottle in $Y$ is at least $e_r$, and $c+1\le n$. So $e_r<n$, hence $e_r\ge k+r$, and at some time a bottle contains at least $k+r+1$ litres. The sum of $b_i-1$ over all bottles that are not empty in $b$ is $n-(n-k)=k$. So Lemma~\ref{lem:cluster} gives $k+r+1\le1+j+k$ and $r\le j$.
+
+If $c_i\ge n$ for all $i\ge2$, then the condition holds for each integral state with $k\ge1$. If $b_1=0$, then $k\le n-1$ and $\dist(b)=2k-1\le2n-3$, with equality for $k=n-1$. If $b_1=1$, then $k\le n-2$, because the other bottles contain $n-1\ge1$ litres, and $\dist(b)=2k\le2n-4$.
+\end{proof}
+
+\begin{proposition}\label{prop:lower}
+Let $1=c_1\le c_2\le\dots\le c_n$ be integers with $c_i\ge i$. Let $1\le k\le n-1$, and let $(n,k)$ be none of the exceptions in Theorem~\ref{thm:k}. Then there is an integral state with $k$ empty bottles whose distance is at least the number given in Theorem~\ref{thm:k}. If $k=n-1$, there is one with distance at least $n-1$.
+\end{proposition}
+\begin{proof}
+The last statement follows from \eqref{eq:len} for $b=(0,\dots,0,n)$. Now let $p=n-k$ be the number of bottles that are not empty in $b$, put $d_i=b_i-1$ for these bottles, and note that $\sum d_i=k$.
+
+\emph{Cases 1, 2 and 3.} We shall choose $b$ such that the bottles $2,\dots,q$ are not empty and the bottles $q+1,\dots,n$ are empty. If $Y$ is not empty, it contains a bottle with number at least $q+|Y|$, so $c_i\ge q+|Y|$ for this bottle, and at some time a bottle contains at least $q+|Y|+1$ litres. By Lemma~\ref{lem:cluster} there is a set $Q$ with $|Q|\le1+j+t$ and
+\begin{equation}\label{eq:Y}
+|Y|\le j+\sum_{i\in Q}d_i-q,\qquad\sum_{i\in Q}d_i\le k .
+\end{equation}
+We show that this implies $|Y|\le2j+t$. Then Lemma~\ref{lem:Y} gives $\dist(b)\ge2k-\one$. If $Y$ is empty, this is clear.
+
+\emph{Case 1: $3k\le2n-2$.} This is equivalent to $k\le2p-2$. We put $q=p$, $b_1=1$, so $d_1=0$, and choose $d_i$ for $2\le i\le p$ with $d_2\le1$, $d_3\le2$, $d_4\le3$, $d_i\le2$ for $i\ge5$ and $\sum d_i=k$. This is possible, because the sum of these bounds is $2p-2$ for $p\ge4$, $3$ for $p=3$ and $1$ for $p=2$, and $(n,k)$ is not $(7,4)$ or $(4,2)$. As $b_i\le i\le c_i$, this is a state. We have $\sum_{i\in Q}d_i\le2|Q|+1$. If $j+t\ge p-2$, then \eqref{eq:Y} gives $|Y|\le j+k-p\le j+p-2\le2j+t$. If $j+t\le p-3$, then
+\[|Y|\le j+2(1+j+t)+1-p=(2j+t)+(j+t)+3-p\le2j+t .\]
+So $\dist(b)\ge2k$.
+
+\emph{Case 2: $3k=2n-1$.} Then $n=3h+2$, $k=2h+1$ and $p=h+1$ for some $h\ge0$. Let $b=(0,2,3,\dots,3,0,\dots,0)$, where the bottles $2,\dots,q$ with $q=h+2$ are not empty. The sum is $2+3h=n$. We have $\sum_{i\in Q}d_i\le2|Q|$. If $j+t\ge h-1$, then \eqref{eq:Y} gives $|Y|\le j+k-q=j+h-1\le2j+t$. If $j+t\le h-2$, then $|Y|\le j+2(1+j+t)-h-2\le2j+t$. So $\dist(b)\ge2k-1$.
+
+\emph{Case 3: $3k=2n$.} Then $n=3h$, $k=2h$ and $p=h$. As $(3,2)$ and $(6,4)$ are exceptions, $h\ge3$. Let $b=(0,2,3,4,3,\dots,3,0,\dots,0)$, where the bottles $2,\dots,q$ with $q=h+1$ are not empty. The sum is $2+3+4+3(h-3)=n$. We have $\sum_{i\in Q}d_i\le2|Q|+1$. If $j+t\ge h-1$, then \eqref{eq:Y} gives $|Y|\le j+2h-h-1\le2j+t$. If $j+t\le h-2$, then $|Y|\le j+2(1+j+t)+1-h-1\le2j+t$. So $\dist(b)\ge2k-1=2n-k-1$.
+
+\emph{Case 4: $3k\ge2n+1$ and $k\le n-2$.} This is equivalent to $n\ge3p+1$ and $p\ge2$. Let $q=n-2p+1$. We choose a state in which exactly the $p$ bottles $q-p+1,\dots,q$ are not empty and each of them contains at least $3$ litres. This is possible: the smallest number is $q-p+1=n-3p+2\ge3$, we have $n\ge3p$, and the sum of the numbers of these bottles is at least $n$, since
+\[\frac{p(2n-5p+3)}2-n=n(p-1)-\frac{p(5p-3)}2\ge(3p+1)(p-1)-\frac{p(5p-3)}2=\frac{(p-2)(p+1)}2\ge0 .\]
+By \eqref{eq:len} we have to show $2j+m+t\ge2p-1$, because $2n-k-1=k+2p-1$. There is a pour of type F, because $f=k+j\ge1$. Let $w$ be the largest content of a source before a pour of type F. A bottle $i\ge w$ cannot be filled by such a pour, because $c_i\ge i\ge w$. So the first pour into each of the bottles $i>\max(q,w-1)$ is of type M, and $m\ge n-\max(q,w-1)=\min(2p-1,\,n-w+1)$. If the minimum is $2p-1$, we are done. Let $m\ge n-w+1$. We take $Q$ for $w$ as in the proof of Lemma~\ref{lem:cluster}, so $w\le\sum_{i\in Q}b_i-|Q|+j+1$. The other $p-|Q|$ bottles contain at least $3$ litres each in $b$. So
+\[m\ge n-w+1\ge3(p-|Q|)+|Q|-j=3p-2|Q|-j ,\]
+and $2j+m+t\ge3p-2|Q|+j+t$. If $j+t\ge p-1$, use $|Q|\le p$ to get $2j+m+t\ge2p-1$. If $j+t\le p-2$, use $|Q|\le1+j+t$ to get $2j+m+t\ge3p-2-(j+t)\ge2p$.
+\end{proof}
+
+This completes the proof of Theorem~\ref{thm:k}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:a} and Theorem~\ref{thm:best}]
+Let $n=3h+i$ with $i\in\{0,1,2\}$. In Theorem~\ref{thm:k} the largest value of the first line is $4h-2$, $4h$, $4h$ for $i=0,1,2$. The second line occurs only for $i=2$, with the value $4h+1$. The largest value of the third line, for $k=\lceil2n/3\rceil$, is $4h-1$, $4h$, $4h+1$. So without the exceptions the maximum is $n+h-1$. For $n\ge8$ it is attained at $k=2h$, $2h$, $2h+1$, respectively, and these pairs are not exceptions. For $n\le7$ we use the exceptions: the maximum is $0,1,2,3,5,6,8$ for $n=1,\dots,7$, attained for example at $k=0,1,1,3,3,3,5$. For $n=1$ Theorem~\ref{thm:best} is trivial. For $n\ge2$ Proposition~\ref{prop:lower} gives a state with at least this distance for all capacities as in Theorem~\ref{thm:best}.
+\end{proof}
+
+\section{Real states}
+
+\begin{proof}[Proof of Theorem~\ref{thm:real}]
+(a) We use Lemma~\ref{lem:upper}(b). For $k\ge2$ it gives at most $2n-3$. If $k=1$, at least one of the bottles $n-1$ and $n$ is not empty, so $e\ge1$. If $k=0$, then $e=2$.
+
+(b) Let $p=n-k\ge2$. We call a bottle \emph{whole} if its content is an integer, and \emph{fractional} otherwise. After a pour the source is empty or the target is full. So at least one of the two bottles is whole after the pour.
+
+\emph{Mixing pours.} A pour between two fractional bottles is called \emph{mixing}. We claim that there are exactly $p-1$ mixing pours. By assumption all $p$ positive contents of $b$ are fractional. As long as there are fractional bottles, we assign to each of them a set of bottles of $b$, such that these sets form a partition of the $p$ bottles that are not empty in $b$, and the content of each fractional bottle is congruent modulo $1$ to the sum of the contents in $b$ of its set. In $b$ each bottle has the set that contains only itself. If source and target are whole, they stay whole. If exactly one of them is fractional, then after the pour one is whole and the other is not, because the sum of their contents is not an integer; the fractional one gets the set. If both are fractional, one becomes whole, and we assign to the other one the union of the two sets. By assumption it is fractional unless the union is the set of all $p$ bottles. So each mixing pour lowers the number of sets by one, until there is one set left. The next pour between fractional bottles would need two sets. So the pour that unites the last two sets is the last mixing pour, and after it all bottles are whole. As all bottles are whole in the end, there are $p-1$ mixing pours.
+
+The target of a mixing pour is not empty, so its type is J or T. Let $z$ be the number of mixing pours of type T, and let $j'$ and $t'$ be the numbers of pours of types J and T that are not mixing. Then $j=p-1-z+j'$ and $t=z+t'$, and \eqref{eq:len} gives
+\[\ell=k+2(p-1)-z+2j'+m+t' .\]
+As $k+2(p-1)-1=2n-k-3$, it remains to show
+\begin{equation}\label{eq:z}
+z\le1+2j'+m+t' .
+\end{equation}
+
+\emph{Heavy bottles.} We call a bottle \emph{heavy} if it is whole and contains at least $2$ litres. Let $H$ be the number of heavy bottles. It is $0$ in the beginning and in the end. Bottle $1$ is never heavy, and a full bottle other than bottle $1$ is heavy. We show how $H$ changes.
+\begin{itemize}
+\item Mixing pour of type T: neither bottle was heavy. $H$ increases by at least $1$ if the target is not bottle $1$, and does not decrease if it is.
+\item Mixing pour of type J: $H$ does not decrease.
+\item Type F: the target was empty. If it is not bottle $1$, it is heavy now, and $H$ does not decrease. If it is bottle $1$, $H$ decreases by at most $1$.
+\item Type M: the content of the source is in another bottle now, and $H$ does not change.
+\item Type J, not mixing: $H$ decreases by at most $1$, because if both bottles were heavy, the target is heavy now.
+\item Type T, not mixing: $H$ decreases by at most $1$, because if both bottles were heavy, the target is not bottle $1$ and is heavy now. If the source is bottle $1$, $H$ does not decrease, because the source was not heavy and the target is heavy now.
+\end{itemize}
+Let $z_1$ be the number of mixing pours of type T into bottle $1$, let $f_1$ be the number of pours of type F into bottle $1$, and let $D$ be the number of pours of types J and T that are not mixing and decrease $H$. As $H$ is $0$ in the beginning and in the end, $(z-z_1)-f_1-D\le0$.
+
+\emph{Fillings of bottle $1$.} The $z_1+f_1$ pours just mentioned make bottle $1$ full. Between two of them there is a pour out of bottle $1$ while it is full. Let $G$ be the number of pours out of bottle $1$ while it is full. So $z_1+f_1\le1+G$, and together
+\[z\le1+G+D .\]
+A pour that is counted in $G$ is not mixing, because the source is whole, and it is not of type F, because $1$ litre cannot fill an empty bottle of capacity at least $2$. So $G$ and $D$ count only pours of type M and pours of types J and T that are not mixing. A pour of type M is not counted in $D$. A pour of type T is not counted in both, as we have seen. So $G+D\le2j'+m+t'$, and \eqref{eq:z} is proved.
+
+The last statement of the theorem follows from (a), from (b) with $k=0$, and from the example after the theorem.
+\end{proof}
+
+\section{Computer checks}\label{sec:checks}
+
+A program computes the distance of every state to the goal by breadth-first search. It uses only the definition of a pour. We checked the following.
+\begin{itemize}
+\item Theorem~\ref{thm:k} for all $n\le15$, including the three exceptional pairs that are used in the proof. The values of $a(n)$ agree with those in the OEIS.
+\item Theorem~\ref{thm:best} for $n\le8$ and all capacities with $c_i\ge i$, and Proposition~\ref{prop:large} for $n\le7$ and all capacities $c_i\ge2$. Here capacities above $n$ can be replaced by $n$.
+\item Theorem~\ref{thm:real} for all states whose contents are multiples of $1/N$, with the standard capacities for $(n,N)=(2,11)$, $(3,11)$, $(4,20)$, $(5,13)$, $(6,10)$, $(7,7)$ and some smaller $N$. Part (b) was also checked for all capacities $c_i\ge2$ with $n\le6$ and several $N\le11$, where $N\le7$ for $n=6$.
+\end{itemize}
+
+\section{Questions}
+
+\begin{enumerate}
+\item How many integral states have the distance $a(n)$? This is A387661. For $n=1,\dots,15$ the values are $1$, $1$, $3$, $8$, $3$, $15$, $2$, $27$, $2$, $29$, $295$, $20$, $334$, $3327$, $205$.
+\item What is the largest distance of a real state with $k$ empty bottles, for the standard capacities? For $4\le n\le7$, $k\le n-2$ and small denominators we found the maximum $2n-k-3+\min(2,\fl{k/2})$.
+\item What happens for other goals, or for a total amount different from $n$?
+\end{enumerate}
+
+\section*{Use of AI and status of the proofs}
+
+The statements, proofs, programs and text of this paper were produced with Claude, an AI system by Anthropic, at the request of the author. A separate instance of the same AI system was asked to refute the results. It worked through all proofs and wrote its own test programs. It found no wrong theorem or proof, but some misleading formulations; these have been corrected. The computer checks in Section~\ref{sec:checks} combine the programs of both. The proofs have not yet been checked by a mathematician.
+
+\section*{Code and data availability}
+
+The programs are available from the author on request, so that editors, referees and readers can review the code and reproduce the results. Please write to \mbox{\href{mailto:shadymayezs@gmail.com}{\nolinkurl{shadymayezs@gmail.com}}}.
+
+\begin{thebibliography}{9}
+\bibitem{BSV} P.~Boldi, M.~Santini and S.~Vigna, Measuring with jugs, \emph{Theoret. Comput. Sci.} \textbf{282} (2002), 259--270. \href{https://doi.org/10.1016/S0304-3975(01)00060-3}{doi:10.1016/S0304-3975(01)00060-3}.
+\bibitem{FRW} F.~Frei, P.~Rossmanith and D.~Wehner, An open pouring problem, in \emph{10th International Conference on Fun with Algorithms (FUN 2021)}, LIPIcs \textbf{157}, 2020, 14:1--14:9. \href{https://doi.org/10.4230/LIPIcs.FUN.2021.14}{doi:10.4230/LIPIcs.FUN.2021.14}.
+\bibitem{LODA} LODA project, Program for A387318, \url{https://github.com/loda-lang/loda-programs/blob/main/oeis/387/A387318.asm}, accessed 23 December 2026.
+\bibitem{OEIS} OEIS Foundation Inc., Entries A387318 (Yifan Xie, 2025) and A387661 in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A387318}, \url{https://oeis.org/A387661}.
+\bibitem{ST} M.-Z.~Shieh and S.-C.~Tsai, Jug measuring: Algorithms and complexity, \emph{Theoret. Comput. Sci.} \textbf{396} (2008), 50--62. \href{https://doi.org/10.1016/j.tcs.2008.01.003}{doi:10.1016/j.tcs.2008.01.003}.
+\end{thebibliography}
+
+\end{document}
