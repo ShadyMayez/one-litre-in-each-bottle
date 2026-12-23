@@ -24,16 +24,19 @@ reuse has been granted.
 |---|---|
 | `one-litre-in-each-bottle.tex`, `.pdf` | the paper |
 | `checks/` | programs that compute the exact distance of every start; `checks/reviewer/` has the separate programs of the sceptical AI reviewer |
+| `lean/` | complete Lean 4 proof of the formula for a(n), for every n, and of the statement about other capacities; see `lean/README.md` |
 | `prior-art-search.md` | where earlier solutions were looked for, what was found, and what could not be checked |
 
 ## Reproducing the results
 
 `checks/run_checks.sh` (Linux, gcc with OpenMP, Python 3; a few seconds) runs the main checks. Larger cases:
 `gcc -O2 -fopenmp checks/bottles.c -o bottles`, then for example `./bottles 1 1 2 3 4 5 6 7 8 9 10 11`.
+Lean definitions against brute force: `python3 checks/lean_definitions.py`. Lean proof: `lean/audit.sh`.
 Paper: `latexmk -pdf one-litre-in-each-bottle.tex`
 
 ## Status
 
 The proofs, programs and text were produced with Claude, an AI system by Anthropic, at the request of the author. A second
-instance of the same system tried to refute them and found no mathematical error. The proofs are not formalized in Lean, and
-no mathematician has checked the paper yet. No earlier proof was found, but unpublished work cannot be excluded.
+instance of the same system tried to refute them and found no mathematical error. The formula for a(n) and the
+statement about other capacities are proved in Lean 4 (`lean/`), for every n. The table for each number of empty bottles and
+the results about real contents are not formalized. No mathematician has checked the paper yet. No earlier proof was found, but unpublished work cannot be excluded.

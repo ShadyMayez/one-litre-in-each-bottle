@@ -1,0 +1,14 @@
+@main : ∀ {n : ℕ},
+  1 ≤ n →
+    (∀ (b : ℕ → ℕ), Valid n id b → ∃ l ≤ Bottles.a n, Reach n id l b (goal n)) ∧
+      ∃ b, Valid n id b ∧ ∀ (l : ℕ), Reach n id l b (goal n) → Bottles.a n ≤ l
+@isGreatest_dist : ∀ {n : ℕ}, 1 ≤ n → IsGreatest {d | ∃ b, Valid n id b ∧ dist n id b = d} (a n)
+@a_eq : ∀ {n : ℕ}, 7 ≤ n → a n = n + n / 3 - 1
+a_values : List.map (fun i => a (i + 1)) (List.range 15) = [0, 1, 2, 3, 5, 6, 8, 9, 11, 12, 13, 15, 16, 17, 19]
+@best_possible : ∀ {n : ℕ} {c : ℕ → ℕ},
+  1 ≤ n → (∀ i ∈ Finset.Icc 1 n, i ≤ c i) → ∃ b, Valid n c b ∧ ∀ (l : ℕ), Reach n c l b (goal n) → Bottles.a n ≤ l
+'Bottles.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottles.isGreatest_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottles.a_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bottles.a_values' does not depend on any axioms
+'Bottles.best_possible' depends on axioms: [propext, Classical.choice, Quot.sound]

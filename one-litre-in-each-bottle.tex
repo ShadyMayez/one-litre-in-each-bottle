@@ -220,6 +220,17 @@ A program computes the distance of every state to the goal by breadth-first sear
 \item Theorem~\ref{thm:real} for all states whose contents are multiples of $1/N$, with the standard capacities for $(n,N)=(2,11)$, $(3,11)$, $(4,20)$, $(5,13)$, $(6,10)$, $(7,7)$ and some smaller $N$. Part (b) was also checked for all capacities $c_i\ge2$ with $n\le6$ and several $N\le11$, where $N\le7$ for $n=6$.
 \end{itemize}
 
+\section{A formal proof in Lean}\label{sec:lean}
+
+Corollary~\ref{cor:a} and Theorem~\ref{thm:best} have been proved in the proof assistant Lean~4 with its library mathlib \cite{Lean,mathlib}, for all $n\ge1$. So a computer has checked every step of these two proofs, down to the axioms of Lean. The formal definitions follow Section~1: a state is a function from the bottles to the natural numbers, a pour moves $\min(b_x,c_y-b_y)$ litres, and $\dist$ is the least length of a sequence of pours to the goal. Pours that move nothing are allowed there; this does not change $\dist$. The two main statements are the following.
+\begin{itemize}
+\item \texttt{isGreatest\_dist}: for $n\ge1$ and the capacities $1,\dots,n$, the number $a(n)$ given by the formula is the largest element of the set of all $\dist(b)$, where $b$ is an integral state.
+\item \texttt{best\_possible}: for $n\ge1$ and all integer capacities with $c_i\ge i$ there is an integral state $b$ from which each sequence of pours to the goal has at least $a(n)$ pours.
+\end{itemize}
+The formal proof uses the ideas of this paper: Lemma~\ref{lem:upper} for the upper bound, and the types of pours and the clusters for the lower bound. The states for $n=3$ and $n=4$, and those with $(n,k)=(6,4)$, are checked one by one inside Lean. No step is assumed without proof, and only the three standard axioms of Lean are used.
+
+The other results are not formalized. These are the complete table in Theorem~\ref{thm:k}, Proposition~\ref{prop:large} and Theorem~\ref{thm:real}.
+
 \section{Questions}
 
 \begin{enumerate}
@@ -230,16 +241,18 @@ A program computes the distance of every state to the goal by breadth-first sear
 
 \section*{Use of AI and status of the proofs}
 
-The statements, proofs, programs and text of this paper were produced with Claude, an AI system by Anthropic, at the request of the author. A separate instance of the same AI system was asked to refute the results. It worked through all proofs and wrote its own test programs. It found no wrong theorem or proof, but some misleading formulations; these have been corrected. The computer checks in Section~\ref{sec:checks} combine the programs of both. The proofs have not yet been checked by a mathematician.
+The statements, proofs, programs and text of this paper were produced with Claude, an AI system by Anthropic, at the request of the author. A separate instance of the same AI system was asked to refute the results. It worked through all proofs and wrote its own test programs. It found no wrong theorem or proof, but some misleading formulations; these have been corrected. The computer checks in Section~\ref{sec:checks} combine the programs of both. The formal proof in Section~\ref{sec:lean} was also written by Claude; it is checked by Lean and does not depend on trust in the AI system, apart from the question whether the formal statements express what is meant. The proofs have not yet been checked by a mathematician.
 
 \section*{Code and data availability}
 
-The programs are available from the author on request, so that editors, referees and readers can review the code and reproduce the results. Please write to \mbox{\href{mailto:shadymayezs@gmail.com}{\nolinkurl{shadymayezs@gmail.com}}}.
+The programs and the Lean files are available from the author on request, so that editors, referees and readers can review the code and reproduce the results. Please write to \mbox{\href{mailto:shadymayezs@gmail.com}{\nolinkurl{shadymayezs@gmail.com}}}.
 
 \begin{thebibliography}{9}
 \bibitem{BSV} P.~Boldi, M.~Santini and S.~Vigna, Measuring with jugs, \emph{Theoret. Comput. Sci.} \textbf{282} (2002), 259--270. \href{https://doi.org/10.1016/S0304-3975(01)00060-3}{doi:10.1016/S0304-3975(01)00060-3}.
 \bibitem{FRW} F.~Frei, P.~Rossmanith and D.~Wehner, An open pouring problem, in \emph{10th International Conference on Fun with Algorithms (FUN 2021)}, LIPIcs \textbf{157}, 2020, 14:1--14:9. \href{https://doi.org/10.4230/LIPIcs.FUN.2021.14}{doi:10.4230/LIPIcs.FUN.2021.14}.
+\bibitem{Lean} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, LNCS \textbf{12699}, Springer, 2021, 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
 \bibitem{LODA} LODA project, Program for A387318, \url{https://github.com/loda-lang/loda-programs/blob/main/oeis/387/A387318.asm}, accessed 23 December 2026.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)}, ACM, 2020, 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 \bibitem{OEIS} OEIS Foundation Inc., Entries A387318 (Yifan Xie, 2025) and A387661 in \emph{The On-Line Encyclopedia of Integer Sequences}, \url{https://oeis.org/A387318}, \url{https://oeis.org/A387661}.
 \bibitem{ST} M.-Z.~Shieh and S.-C.~Tsai, Jug measuring: Algorithms and complexity, \emph{Theoret. Comput. Sci.} \textbf{396} (2008), 50--62. \href{https://doi.org/10.1016/j.tcs.2008.01.003}{doi:10.1016/j.tcs.2008.01.003}.
 \end{thebibliography}
